@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Results</h2>
+<p>Score: <strong>{{ attempt.score }}</strong> / {{ details|length }}</p>
+
+<table class="table">
+  <thead><tr><th>Question</th><th>Your answer</th><th>Correct answer</th></tr></thead>
+  <tbody>
+    {% for q, selected, correct in details %}
+      <tr>
+        <td>{{ q.text }}</td>
+        <td>
+          {% if selected %}
+            {{ selected.text }}
+            {% if selected.id == correct.id %}
+              <span class="badge bg-success">Correct</span>
+            {% else %}
+              <span class="badge bg-danger">Wrong</span>
+            {% endif %}
+          {% else %}
+            No answer
+          {% endif %}
+        </td>
+        <td>{{ correct.text }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<a class="btn btn-primary" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+{% endblock %}
